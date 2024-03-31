@@ -20,7 +20,6 @@ function sort_opt($sort, $dir)
 
 function displayDirectoryContents($contents)
 {
-
     echo '<ul>';
 
     foreach ($contents as $key => $value) {
@@ -31,6 +30,8 @@ function displayDirectoryContents($contents)
                 echo '<li>';
                 echo '<i class="far fa-file"></i>';
                 echo '<a href="' . $_SERVER['REQUEST_URI'] . "/" . $file['info']['basename'] . '" target="_blank">' . $file['info']['basename'] . '</a>';
+                echo ' - Taille: ' . $file['size'] . ' octets';
+                echo ' - Dernière modification: ' . $file['modif'];
                 echo '</li>';
             }
         } elseif (is_array($value) && array_key_exists('files', $value)) {
@@ -69,8 +70,8 @@ $dir = substr($request_uri, strpos($request_uri, '/h5ai') + strlen('/h5ai'));
     <?php
     if (isset($_GET['sort'])){
         $dir = strstr('.' . $dir, '?', true);
-        $contents = my_scandir('.' . $dirs, 'r');
-        $dirs = sort_opt($_GET['sort'], $dirs);
+        $contents = my_scandir('.' . $dir, 'r');
+        $dirs = sort_opt($_GET['sort'], $dir);
         displayDirectoryContents($dirs);
     }
     else{

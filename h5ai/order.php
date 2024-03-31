@@ -10,11 +10,7 @@ class Order
         $this->dir = $dir;
     }
 
-    public function print_dir_icon()
-    {
-        
-
-    }
+    
     public function alpha_order($order)
     {
         foreach ($this->dir as $key => $value) {

@@ -24,4 +24,3 @@ function my_scandir($dpath, $opt)
     return $files;
 }
 
-// print_r(my_scandir('.' , 'r'));
