@@ -50,15 +50,14 @@ function displayDirectoryContents($contents)
                         echo '<i class="far fa-file"></i>';
                         break;
                 }
-                echo '<a href="' . $_SERVER['REQUEST_URI'] . "/" . $file['info']['basename'] . '" target="_blank">' . $file['info']['basename'] . '</a>';
-                echo ' - Taille: ' . $file['info']['size'] . ' octets';
+                echo '<a href="./view.php?file=' . urlencode($file['info']['dirname'] . '/' .$file['info']['basename']) . '" target="_blank">' . $file['info']['basename'] . '</a>';
                 echo ' - Dernière modification: ' . $file['modif'];
                 echo '</li>';
             }
         } elseif (is_array($value) && array_key_exists('files', $value)) {
             echo '<li>';
             echo '<i class="far fa-folder"></i>';
-            echo '<a href="' . $_SERVER['REQUEST_URI'] . "/" . $key . '">' . $key . '</a>';
+            echo '<a href="h5ai' . $_SERVER['REQUEST_URI'] . "/" . $key . '">' . $key . '</a>';
             echo '</li>';
         } elseif ($key !== 'files') {
             echo '<li>';
