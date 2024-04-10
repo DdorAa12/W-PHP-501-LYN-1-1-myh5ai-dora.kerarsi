@@ -55,9 +55,15 @@ function displayDirectoryContents($contents)
                 echo '</li>';
             }
         } elseif (is_array($value) && array_key_exists('files', $value)) {
+            if($key == 'my_meeticg'){
+                echo '<li>';
+                echo '<i class="far fa-folder"></i>';
+                echo '<a href="h5ai' . $_SERVER['REQUEST_URI'] . "/" . $key . '">' . $key . '</a>';
+                echo '</li>';
+            }
             echo '<li>';
             echo '<i class="far fa-folder"></i>';
-            echo '<a href="h5ai' . $_SERVER['REQUEST_URI'] . "/" . $key . '">' . $key . '</a>';
+            echo '<a href="' . $_SERVER['REQUEST_URI'] . "/" . $key . '">' . $key . '</a>';
             echo '</li>';
         } elseif ($key !== 'files') {
             echo '<li>';
