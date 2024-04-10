@@ -50,21 +50,22 @@ function displayDirectoryContents($contents)
                         echo '<i class="far fa-file"></i>';
                         break;
                 }
-                echo '<a href="./view.php?file=' . urlencode($file['info']['dirname'] . '/' .$file['info']['basename']) . '" target="_blank">' . $file['info']['basename'] . '</a>';
+                echo '<a href="view.php?file=' . urlencode($file['info']['dirname'] . '/' . $file['info']['basename']) . '" target="_blank">' . $file['info']['basename'] . '</a>';
                 echo ' - Dernière modification: ' . $file['modif'];
                 echo '</li>';
             }
         } elseif (is_array($value) && array_key_exists('files', $value)) {
-            if($key == 'my_meeticg'){
+            if ($key == 'my_meeticg') {
                 echo '<li>';
                 echo '<i class="far fa-folder"></i>';
                 echo '<a href="h5ai' . $_SERVER['REQUEST_URI'] . "/" . $key . '">' . $key . '</a>';
                 echo '</li>';
+            } else {
+                echo '<li>';
+                echo '<i class="far fa-folder"></i>';
+                echo '<a href="' . $_SERVER['REQUEST_URI'] . "/" . $key . '">' . $key . '</a>';
+                echo '</li>';
             }
-            echo '<li>';
-            echo '<i class="far fa-folder"></i>';
-            echo '<a href="' . $_SERVER['REQUEST_URI'] . "/" . $key . '">' . $key . '</a>';
-            echo '</li>';
         } elseif ($key !== 'files') {
             echo '<li>';
             echo '<i class="far fa-file"></i>';
@@ -98,6 +99,7 @@ $dir = substr($request_uri, strpos($request_uri, '/h5ai') + strlen('/h5ai'));
         <?php echo $request_uri; ?>
     </h1>
     <?php
+    // echo $_GET(['sort']);
     if (isset($_GET['sort'])) {
         $dir = strstr('.' . $dir, '?', true);
         $contents = my_scandir('.' . $dir, 'r');
